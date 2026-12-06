@@ -19,6 +19,22 @@
         .btn-primary { background: #00d4aa; color: #0a0a0f; }
         .btn-accent { background: #ff4757; color: white; }
         .btn-outline { border: 2px solid #2a2a3a; color: white; }
+        
+        .poza-hero {
+            margin: 40px auto 20px auto;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #2a2a3a;
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.2);
+        }
+        .poza-hero img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
         .section-title { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; margin-bottom: 15px; text-align: center; }
         .section-subtitle { color: #8b8b9a; text-align: center; margin-bottom: 30px; }
         .services-grid { display: flex; flex-direction: column; gap: 15px; width: 100%; }
@@ -60,6 +76,13 @@
             <a href="#contact" class="btn btn-primary">Contactează-mă</a>
             <a href="#ai-assistant" class="btn btn-accent">Încearcă AI Assistant</a>
             <a href="#services" class="btn btn-outline">Vezi serviciile</a>
+
+            <!-- POZA ESTE AICI -->
+            <div class="poza-hero">
+                <img src="poza-ecran.jpg" alt="FilmReBorn Times Square">
+            </div>
+            <!-- SFARSIT POZA -->
+
         </div>
     </section>
 
@@ -124,7 +147,6 @@
     </footer>
 
     <script>
-        // 1. Adăugăm cardurile de servicii
         const services = [
             { icon: 'sync-alt', title: 'Conversie Formate', desc: 'MP4, MOV, AVI, MKV, WebM' },
             { icon: 'tools', title: 'Reparare Video', desc: 'Recuperare fișiere corupte' },
@@ -146,7 +168,6 @@
             grid.appendChild(card);
         });
 
-        // 2. Chat-ul SIMPLU de la început (care repetă întrebarea)
         document.getElementById('sendBtn').addEventListener('click', function() {
             const input = document.getElementById('userInput');
             const msg = input.value.trim();
@@ -154,7 +175,6 @@
 
             const chat = document.getElementById('chatMessages');
             
-            // Mesaj utilizator
             const userMsg = document.createElement('div');
             userMsg.className = 'message user';
             userMsg.textContent = msg;
@@ -163,7 +183,6 @@
             input.value = '';
             chat.scrollTop = chat.scrollHeight;
 
-            // Răspuns AI automat
             setTimeout(() => {
                 const botMsg = document.createElement('div');
                 botMsg.className = 'message bot';
