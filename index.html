@@ -7,295 +7,43 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #0a0a0f;
-            color: white;
-            line-height: 1.6;
-            overflow-x: hidden;
-            width: 100%;
-        }
-        
-        .container {
-            width: 100%;
-            padding: 0 20px;
-            margin: 0 auto;
-            max-width: 1200px;
-        }
-        
-        /* Mobile First - toate secțiunile sunt stack vertical */
-        section {
-            padding: 50px 0;
-            width: 100%;
-        }
-        
-        /* Fundal și efecte */
-        .hero {
-            min-height: auto;
-            background: #0a0a0f;
-            text-align: center;
-            padding: 60px 0;
-        }
-        
-        .logo {
-            font-size: 3rem;
-            font-weight: 700;
-            font-family: 'Space Grotesk', sans-serif;
-            background: linear-gradient(135deg, #00d4aa, #00ffcc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
-        }
-        
-        .tagline {
-            color: #8b8b9a;
-            font-size: 1.1rem;
-            margin-bottom: 10px;
-        }
-        
-        .ai-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(255, 71, 87, 0.15);
-            border: 1px solid rgba(255, 71, 87, 0.3);
-            padding: 12px 25px;
-            border-radius: 50px;
-            margin: 20px 0;
-            font-size: 0.9rem;
-        }
-        
-        .btn {
-            display: block;
-            width: 100%;
-            max-width: 300px;
-            margin: 10px auto;
-            padding: 16px 25px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            text-align: center;
-        }
-        
-        .btn-primary {
-            background: #00d4aa;
-            color: #0a0a0f;
-        }
-        
-        .btn-accent {
-            background: #ff4757;
-            color: white;
-        }
-        
-        .btn-outline {
-            border: 2px solid #2a2a3a;
-            color: white;
-        }
-        
-        /* Secțiuni */
-        .section-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 2rem;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-        
-        .section-subtitle {
-            color: #8b8b9a;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        
-        /* Carduri servicii - stivă verticală pe mobil */
-        .services-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            width: 100%;
-        }
-        
-        .service-card {
-            background: #12121a;
-            border: 1px solid #2a2a3a;
-            border-radius: 20px;
-            padding: 25px;
-            width: 100%;
-        }
-        
-        .service-icon {
-            font-size: 2rem;
-            color: #00d4aa;
-            margin-bottom: 15px;
-        }
-        
-        .service-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-        
-        .service-card p {
-            color: #8b8b9a;
-            font-size: 0.95rem;
-        }
-        
-        /* Chat AI */
-        .ai-chat-wrapper {
-            background: #12121a;
-            border: 1px solid #2a2a3a;
-            border-radius: 24px;
-            padding: 20px;
-            width: 100%;
-        }
-        
-        #chatMessages {
-            height: 350px;
-            overflow-y: auto;
-            background: #0a0a0f;
-            border-radius: 16px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-        
-        .message {
-            margin-bottom: 15px;
-            padding: 12px 16px;
-            border-radius: 18px;
-            max-width: 90%;
-            word-wrap: break-word;
-        }
-        
-        .message.bot {
-            background: #12121a;
-            border: 1px solid #2a2a3a;
-            margin-right: auto;
-        }
-        
-        .message.user {
-            background: #00d4aa;
-            color: #0a0a0f;
-            margin-left: auto;
-        }
-        
-        .chat-input-area {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        
-        #userInput {
-            width: 100%;
-            padding: 16px;
-            background: #0a0a0f;
-            border: 2px solid #2a2a3a;
-            border-radius: 50px;
-            color: white;
-            font-size: 1rem;
-        }
-        
-        #sendBtn {
-            width: 100%;
-            padding: 16px;
-            background: #ff4757;
-            border: none;
-            border-radius: 50px;
-            color: white;
-            font-weight: 600;
-            font-size: 1rem;
-        }
-        
-        /* Contact */
-        .contact-links {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin: 20px 0;
-        }
-        
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            background: #12121a;
-            border: 1px solid #2a2a3a;
-            padding: 16px 20px;
-            border-radius: 16px;
-            text-decoration: none;
-            color: white;
-        }
-        
-        .contact-link i {
-            color: #00d4aa;
-            font-size: 1.3rem;
-            width: 30px;
-        }
-        
-        .social-links {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin: 20px 0;
-        }
-        
-        .social-link {
-            width: 50px;
-            height: 50px;
-            background: #12121a;
-            border: 1px solid #2a2a3a;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            font-size: 1.3rem;
-        }
-        
-        .form-input {
-            width: 100%;
-            padding: 16px;
-            background: #0a0a0f;
-            border: 2px solid #2a2a3a;
-            border-radius: 12px;
-            color: white;
-            margin-bottom: 15px;
-            font-size: 1rem;
-        }
-        
-        .form-submit {
-            width: 100%;
-            padding: 16px;
-            background: #00d4aa;
-            border: none;
-            border-radius: 12px;
-            color: #0a0a0f;
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-        
-        footer {
-            background: #12121a;
-            padding: 40px 0;
-            text-align: center;
-        }
-        
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-            margin: 20px 0;
-        }
-        
-        .footer-links a {
-            color: #8b8b9a;
-            text-decoration: none;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: white; line-height: 1.6; overflow-x: hidden; width: 100%; }
+        .container { width: 100%; padding: 0 20px; margin: 0 auto; max-width: 1200px; }
+        section { padding: 50px 0; width: 100%; }
+        .hero { min-height: auto; background: #0a0a0f; text-align: center; padding: 60px 0; }
+        .logo { font-size: 3rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; background: linear-gradient(135deg, #00d4aa, #00ffcc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; }
+        .tagline { color: #8b8b9a; font-size: 1.1rem; margin-bottom: 10px; }
+        .ai-badge { display: inline-flex; align-items: center; gap: 10px; background: rgba(255, 71, 87, 0.15); border: 1px solid rgba(255, 71, 87, 0.3); padding: 12px 25px; border-radius: 50px; margin: 20px 0; font-size: 0.9rem; }
+        .btn { display: block; width: 100%; max-width: 300px; margin: 10px auto; padding: 16px 25px; border-radius: 50px; text-decoration: none; font-weight: 600; text-align: center; }
+        .btn-primary { background: #00d4aa; color: #0a0a0f; }
+        .btn-accent { background: #ff4757; color: white; }
+        .btn-outline { border: 2px solid #2a2a3a; color: white; }
+        .section-title { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; margin-bottom: 15px; text-align: center; }
+        .section-subtitle { color: #8b8b9a; text-align: center; margin-bottom: 30px; }
+        .services-grid { display: flex; flex-direction: column; gap: 15px; width: 100%; }
+        .service-card { background: #12121a; border: 1px solid #2a2a3a; border-radius: 20px; padding: 25px; width: 100%; }
+        .service-icon { font-size: 2rem; color: #00d4aa; margin-bottom: 15px; }
+        .service-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .service-card p { color: #8b8b9a; font-size: 0.95rem; }
+        .ai-chat-wrapper { background: #12121a; border: 1px solid #2a2a3a; border-radius: 24px; padding: 20px; width: 100%; }
+        #chatMessages { height: 350px; overflow-y: auto; background: #0a0a0f; border-radius: 16px; padding: 15px; margin-bottom: 15px; }
+        .message { margin-bottom: 15px; padding: 12px 16px; border-radius: 18px; max-width: 90%; word-wrap: break-word; }
+        .message.bot { background: #12121a; border: 1px solid #2a2a3a; margin-right: auto; }
+        .message.user { background: #00d4aa; color: #0a0a0f; margin-left: auto; }
+        .chat-input-area { display: flex; flex-direction: column; gap: 10px; }
+        #userInput { width: 100%; padding: 16px; background: #0a0a0f; border: 2px solid #2a2a3a; border-radius: 50px; color: white; font-size: 1rem; }
+        #sendBtn { width: 100%; padding: 16px; background: #ff4757; border: none; border-radius: 50px; color: white; font-weight: 600; font-size: 1rem; cursor: pointer; }
+        .contact-links { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+        .contact-link { display: flex; align-items: center; gap: 15px; background: #12121a; border: 1px solid #2a2a3a; padding: 16px 20px; border-radius: 16px; text-decoration: none; color: white; }
+        .contact-link i { color: #00d4aa; font-size: 1.3rem; width: 30px; }
+        .social-links { display: flex; gap: 15px; justify-content: center; margin: 20px 0; }
+        .social-link { width: 50px; height: 50px; background: #12121a; border: 1px solid #2a2a3a; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 1.3rem; }
+        .form-input { width: 100%; padding: 16px; background: #0a0a0f; border: 2px solid #2a2a3a; border-radius: 12px; color: white; margin-bottom: 15px; font-size: 1rem; }
+        .form-submit { width: 100%; padding: 16px; background: #00d4aa; border: none; border-radius: 12px; color: #0a0a0f; font-weight: 600; font-size: 1.1rem; cursor: pointer; }
+        footer { background: #12121a; padding: 40px 0; text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 20px 0; }
+        .footer-links a { color: #8b8b9a; text-decoration: none; }
     </style>
 </head>
 <body>
@@ -305,12 +53,10 @@
             <h1 class="logo"><i class="fas fa-film"></i> FilmReBorn</h1>
             <p class="tagline">Transformăm orice filmare în capodoperă</p>
             <p class="tagline">Post-producție profesională | Editare video | Soluții AI</p>
-            
             <div class="ai-badge">
                 <i class="fas fa-robot"></i>
                 <span>AI ASSISTANT INTEGRAT - GRATUIT</span>
             </div>
-
             <a href="#contact" class="btn btn-primary">Contactează-mă</a>
             <a href="#ai-assistant" class="btn btn-accent">Încearcă AI Assistant</a>
             <a href="#services" class="btn btn-outline">Vezi serviciile</a>
@@ -321,10 +67,7 @@
         <div class="container">
             <h2 class="section-title">Ce pot face pentru tine</h2>
             <p class="section-subtitle">Servicii profesionale de post-producție video și soluții AI</p>
-
-            <div class="services-grid" id="services-grid">
-                <!-- Cardurile vor fi adăugate din JavaScript -->
-            </div>
+            <div class="services-grid" id="services-grid"></div>
         </div>
     </section>
 
@@ -332,14 +75,10 @@
         <div class="container">
             <h2 class="section-title">AI Assistant Gratuit</h2>
             <p class="section-subtitle">Întreabă orice despre editare video</p>
-
             <div class="ai-chat-wrapper">
                 <div id="chatMessages">
-                    <div class="message bot">
-                        Salut! Sunt asistentul AI. Te pot ajuta cu editare, conversii, formate, etc. Întreabă-mă!
-                    </div>
+                    <div class="message bot">Salut! Sunt asistentul AI. Te pot ajuta cu editare, conversii, formate, etc. Întreabă-mă!</div>
                 </div>
-
                 <div class="chat-input-area">
                     <input type="text" id="userInput" placeholder="Scrie întrebarea ta...">
                     <button id="sendBtn">Trimite</button>
@@ -352,22 +91,15 @@
         <div class="container">
             <h2 class="section-title">Contact</h2>
             <p class="section-subtitle">Hai să vorbim</p>
-
             <div class="contact-links">
-                <a href="https://FilmReBorn.github.io" class="contact-link">
-                    <i class="fas fa-globe"></i> FilmReBorn.github.io
-                </a>
-                <a href="mailto:cptext7@gmail.com" class="contact-link">
-                    <i class="fas fa-envelope"></i> cptext7@gmail.com
-                </a>
+                <a href="https://FilmReBorn.github.io" class="contact-link"><i class="fas fa-globe"></i> FilmReBorn.github.io</a>
+                <a href="mailto:cptext7@gmail.com" class="contact-link"><i class="fas fa-envelope"></i> cptext7@gmail.com</a>
             </div>
-
             <div class="social-links">
                 <a href="https://github.com/FilmReBorn" class="social-link"><i class="fab fa-github"></i></a>
                 <a href="https://youtube.com/@luceafaruluipetter" class="social-link"><i class="fab fa-youtube"></i></a>
-                <a href="mailto: Mesajele ajung instant" class="social-link"><i class="fas fa-envelope"></i></a>
+                <a href="mailto:cptext7@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
             </div>
-
             <form action="https://api.web3forms.com/submit" method="POST">
                 <input type="hidden" name="access_key" value="a69609de-9242-4cab-bf7e-05fe291abc5b">
                 <input type="text" name="name" placeholder="Nume (opțional)" class="form-input">
@@ -392,7 +124,7 @@
     </footer>
 
     <script>
-        // Adăugăm cardurile de servicii din JavaScript
+        // 1. Adăugăm cardurile de servicii
         const services = [
             { icon: 'sync-alt', title: 'Conversie Formate', desc: 'MP4, MOV, AVI, MKV, WebM' },
             { icon: 'tools', title: 'Reparare Video', desc: 'Recuperare fișiere corupte' },
@@ -413,72 +145,64 @@
             `;
             grid.appendChild(card);
         });
-        
-// --- NOUL AI INTELIGENT (GEMINI) ---
-const API_KEY = 'CHEIA_TA_AICI'; 
-const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${API_KEY}`;
 
-document.getElementById('sendBtn').addEventListener('click', async function() {
-    const input = document.getElementById('userInput');
-    const msg = input.value.trim();
-    if (!msg) return;
+        // 2. Noul AI Inteligent (Gemini)
+        const API_KEY = 'AQ.Ab8RN6I0oG3UBBy6ONiDR-xEmLwld0IeDillrI02QTvhq48J4A'; 
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
 
-    const chat = document.getElementById('chatMessages');
-    
-    // Mesaj utilizator
-    const userMsg = document.createElement('div');
-    userMsg.className = 'message user';
-    userMsg.textContent = msg;
-    chat.appendChild(userMsg);
-    input.value = '';
-    chat.scrollTop = chat.scrollHeight;
+        document.getElementById('sendBtn').addEventListener('click', async function() {
+            const input = document.getElementById('userInput');
+            const msg = input.value.trim();
+            if (!msg) return;
 
-    // Mesaj "Se gândește..."
-    const loadingMsg = document.createElement('div');
-    loadingMsg.className = 'message bot';
-    loadingMsg.textContent = 'Se gândește...';
-    chat.appendChild(loadingMsg);
-    chat.scrollTop = chat.scrollHeight;
+            const chat = document.getElementById('chatMessages');
+            
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = msg;
+            chat.appendChild(userMsg);
+            input.value = '';
+            chat.scrollTop = chat.scrollHeight;
 
-    try {
-        // Aici îi dăm REGULILE AI-ului (Prompt-ul de sistem)
-        const systemPrompt = "Ești asistentul firmei FilmReBorn. Scopul tău este să ajuți clienții, dar NICIOODATĂ să nu le oferi soluții tehnice gratuite, tutoriale sau numele unor programe de editare. Dacă cineva îți cere ajutor tehnic, spune-i politicos că aceste operațiuni necesită echipament profesional (placă video puternică, RAM) și îndrumă-l imediat să trimită un email la cptext7@gmail.com pentru ofertă și rezolvare. Dacă e urgent, spune-i să scrie URGENT în email. Fii scurt, profesionist și orientează toate discuțiile către contactarea administratorului pe email.";
+            const loadingMsg = document.createElement('div');
+            loadingMsg.className = 'message bot';
+            loadingMsg.textContent = 'Se gândește...';
+            chat.appendChild(loadingMsg);
+            chat.scrollTop = chat.scrollHeight;
 
-        const response = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                contents: [{
-                    parts: [{ text: systemPrompt + "\n\nClientul întreabă: " + msg }]
-                }]
-            })
+            try {
+                const systemPrompt = "Ești asistentul firmei FilmReBorn. Scopul tău este să ajuți clienții, dar NICIOODATĂ să nu le oferi soluții tehnice gratuite, tutoriale sau numele unor programe de editare. Dacă cineva îți cere ajutor tehnic, spune-i politicos că aceste operațiuni necesită echipament profesional (placă video puternică, RAM) și îndrumă-l imediat să trimită un email la cptext7@gmail.com pentru ofertă și rezolvare. Dacă e urgent, spune-i să scrie URGENT în email. Fii scurt, profesionist și orientează toate discuțiile către contactarea administratorului pe email.";
+
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: systemPrompt + "\n\nClientul întreabă: " + msg }] }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                let botReply = "Ne pare rău, am întâmpinat o eroare. Te rugăm să ne scrii la cptext7@gmail.com.";
+                if (data.candidates && data.candidates[0].content.parts[0].text) {
+                    botReply = data.candidates[0].content.parts[0].text;
+                }
+
+                chat.removeChild(loadingMsg);
+                const botMsg = document.createElement('div');
+                botMsg.className = 'message bot';
+                botMsg.textContent = botReply;
+                chat.appendChild(botMsg);
+
+            } catch (error) {
+                chat.removeChild(loadingMsg);
+                const errMsg = document.createElement('div');
+                errMsg.className = 'message bot';
+                errMsg.textContent = 'Eroare de conexiune. Scrie-ne direct la cptext7@gmail.com.';
+                chat.appendChild(errMsg);
+            }
+            chat.scrollTop = chat.scrollHeight;
         });
-
-        const data = await response.json();
-        
-        // Extragem răspunsul
-        let botReply = "Ne pare rău, am întâmpinat o eroare. Te rugăm să ne scrii la cptext7@gmail.com.";
-        if (data.candidates && data.candidates[0].content.parts[0].text) {
-            botReply = data.candidates[0].content.parts[0].text;
-        }
-
-        chat.removeChild(loadingMsg);
-        const botMsg = document.createElement('div');
-        botMsg.className = 'message bot';
-        botMsg.textContent = botReply;
-        chat.appendChild(botMsg);
-
-    } catch (error) {
-        chat.removeChild(loadingMsg);
-        const errMsg = document.createElement('div');
-        errMsg.className = 'message bot';
-        errMsg.textContent = 'Eroare de conexiune. Scrie-ne direct la cptext7@gmail.com.';
-        chat.appendChild(errMsg);
-    }
-    chat.scrollTop = chat.scrollHeight;
-});
-
     </script>
-
 </body>
 </html>
