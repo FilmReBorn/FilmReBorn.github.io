@@ -413,33 +413,71 @@
             `;
             grid.appendChild(card);
         });
+        
+// --- NOUL AI INTELIGENT (GEMINI) ---
+const API_KEY = 'CHEIA_TA_AICI'; 
+const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${API_KEY}`;
 
-        // Funcționalitate chat AI (simplificată)
-        document.getElementById('sendBtn').addEventListener('click', function() {
-            const input = document.getElementById('userInput');
-            const msg = input.value.trim();
-            if (!msg) return;
+document.getElementById('sendBtn').addEventListener('click', async function() {
+    const input = document.getElementById('userInput');
+    const msg = input.value.trim();
+    if (!msg) return;
 
-            const chat = document.getElementById('chatMessages');
-            
-            // Mesaj utilizator
-            const userMsg = document.createElement('div');
-            userMsg.className = 'message user';
-            userMsg.textContent = msg;
-            chat.appendChild(userMsg);
-            
-            input.value = '';
-            chat.scrollTop = chat.scrollHeight;
+    const chat = document.getElementById('chatMessages');
+    
+    // Mesaj utilizator
+    const userMsg = document.createElement('div');
+    userMsg.className = 'message user';
+    userMsg.textContent = msg;
+    chat.appendChild(userMsg);
+    input.value = '';
+    chat.scrollTop = chat.scrollHeight;
 
-            // Răspuns AI automat
-            setTimeout(() => {
-                const botMsg = document.createElement('div');
-                botMsg.className = 'message bot';
-                botMsg.textContent = 'Mulțumesc pentru întrebare! Te voi ajuta cu ' + msg;
-                chat.appendChild(botMsg);
-                chat.scrollTop = chat.scrollHeight;
-            }, 1000);
+    // Mesaj "Se gândește..."
+    const loadingMsg = document.createElement('div');
+    loadingMsg.className = 'message bot';
+    loadingMsg.textContent = 'Se gândește...';
+    chat.appendChild(loadingMsg);
+    chat.scrollTop = chat.scrollHeight;
+
+    try {
+        // Aici îi dăm REGULILE AI-ului (Prompt-ul de sistem)
+        const systemPrompt = "Ești asistentul firmei FilmReBorn. Scopul tău este să ajuți clienții, dar NICIOODATĂ să nu le oferi soluții tehnice gratuite, tutoriale sau numele unor programe de editare. Dacă cineva îți cere ajutor tehnic, spune-i politicos că aceste operațiuni necesită echipament profesional (placă video puternică, RAM) și îndrumă-l imediat să trimită un email la cptext7@gmail.com pentru ofertă și rezolvare. Dacă e urgent, spune-i să scrie URGENT în email. Fii scurt, profesionist și orientează toate discuțiile către contactarea administratorului pe email.";
+
+        const response = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                contents: [{
+                    parts: [{ text: systemPrompt + "\n\nClientul întreabă: " + msg }]
+                }]
+            })
         });
+
+        const data = await response.json();
+        
+        // Extragem răspunsul
+        let botReply = "Ne pare rău, am întâmpinat o eroare. Te rugăm să ne scrii la cptext7@gmail.com.";
+        if (data.candidates && data.candidates[0].content.parts[0].text) {
+            botReply = data.candidates[0].content.parts[0].text;
+        }
+
+        chat.removeChild(loadingMsg);
+        const botMsg = document.createElement('div');
+        botMsg.className = 'message bot';
+        botMsg.textContent = botReply;
+        chat.appendChild(botMsg);
+
+    } catch (error) {
+        chat.removeChild(loadingMsg);
+        const errMsg = document.createElement('div');
+        errMsg.className = 'message bot';
+        errMsg.textContent = 'Eroare de conexiune. Scrie-ne direct la cptext7@gmail.com.';
+        chat.appendChild(errMsg);
+    }
+    chat.scrollTop = chat.scrollHeight;
+});
+
     </script>
 
 </body>
