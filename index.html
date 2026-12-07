@@ -1,9 +1,9 @@
-o<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>FilmReBorn - Post-Producție Video </title>
+    <title>FilmReBorn - Post-Producție Video & AI</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -20,21 +20,10 @@ o<!DOCTYPE html>
         .btn-accent { background: #ff4757; color: white; }
         .btn-outline { border: 2px solid #2a2a3a; color: white; }
         
-        /* Aici e setată poziția și dimensiunea pozei */
-        .poza-hero {
-            margin: 40px auto 20px auto;
-            width: 100%;
-            max-width: 800px;
-            border-radius: 20px;
-            overflow: hidden;
-            border: 2px solid #2a2a3a;
-            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.2);
-        }
-        .poza-hero img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
+        .showcase-section { padding: 0 20px 60px 20px; text-align: center; }
+        .showcase-container { max-width: 1000px; margin: 0 auto; position: relative; border-radius: 24px; overflow: hidden; border: 3px solid #2a2a3a; box-shadow: 0 20px 50px rgba(0, 212, 170, 0.15); }
+        .showcase-container img { width: 100%; height: auto; display: block; }
+        .showcase-text { margin-top: 20px; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: #8b8b9a; letter-spacing: 2px; text-transform: uppercase; }
 
         .section-title { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; margin-bottom: 15px; text-align: center; }
         .section-subtitle { color: #8b8b9a; text-align: center; margin-bottom: 30px; }
@@ -43,14 +32,9 @@ o<!DOCTYPE html>
         .service-icon { font-size: 2rem; color: #00d4aa; margin-bottom: 15px; }
         .service-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
         .service-card p { color: #8b8b9a; font-size: 0.95rem; }
-        .ai-chat-wrapper { background: #12121a; border: 1px solid #2a2a3a; border-radius: 24px; padding: 20px; width: 100%; }
-        #chatMessages { height: 350px; overflow-y: auto; background: #0a0a0f; border-radius: 16px; padding: 15px; margin-bottom: 15px; }
-        .message { margin-bottom: 15px; padding: 12px 16px; border-radius: 18px; max-width: 90%; word-wrap: break-word; }
-        .message.bot { background: #12121a; border: 1px solid #2a2a3a; margin-right: auto; }
-        .message.user { background: #00d4aa; color: #0a0a0f; margin-left: auto; }
-        .chat-input-area { display: flex; flex-direction: column; gap: 10px; }
-        #userInput { width: 100%; padding: 16px; background: #0a0a0f; border: 2px solid #2a2a3a; border-radius: 50px; color: white; font-size: 1rem; }
-        #sendBtn { width: 100%; padding: 16px; background: #ff4757; border: none; border-radius: 50px; color: white; font-weight: 600; font-size: 1rem; cursor: pointer; }
+        
+        .disqus-wrapper { background: #12121a; border: 1px solid #2a2a3a; border-radius: 24px; padding: 20px; width: 100%; }
+
         .contact-links { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
         .contact-link { display: flex; align-items: center; gap: 15px; background: #12121a; border: 1px solid #2a2a3a; padding: 16px 20px; border-radius: 16px; text-decoration: none; color: white; }
         .contact-link i { color: #00d4aa; font-size: 1.3rem; width: 30px; }
@@ -69,43 +53,38 @@ o<!DOCTYPE html>
         <div class="container">
             <h1 class="logo"><i class="fas fa-film"></i> FilmReBorn</h1>
             <p class="tagline">Transformăm orice filmare în capodoperă</p>
-            <p class="tagline">Post-producție profesională | Editare video | Soluții Gmail</p>
+            <p class="tagline">Post-producție profesională | Editare video | Soluții AI</p>
             <div class="ai-badge">
                 <i class="fas fa-robot"></i>
-                <span> Asistentă Gmail - GRATUIT</span>
+                <span>COMUNITATE DESCHISĂ - LĂSAȚI UN MESAJ</span>
             </div>
-            <a href="#contact" class="btn btn-primary">Contact</a>
-            <a href="#ai-assistant" class="btn btn-accent">Încercati sa ne contactati</a>
-            <a href="#services" class="btn btn-outline"> serviciile noastre editare </a>
-
-            <!-- POZA ESTE AICI: se va afisa exact sub butoane -->
-            <div class="poza-hero">
-                <img src="poza-ecran .jpg" alt="FilmReBorn Times Square">
-            </div>
-
+            <a href="#contact" class="btn btn-primary">Contactează-mă</a>
+            <a href="#disqus_thread" class="btn btn-accent">Vezi Mesajele Clienților</a>
+            <a href="#services" class="btn btn-outline">Vezi serviciile</a>
         </div>
+    </section>
+
+    <section class="showcase-section">
+        <div class="showcase-container">
+            <img src="poza-ecran .jpg" alt="FilmReBorn Times Square">
+        </div>
+        <div class="showcase-text">Proiecte Finalizate. Calitate 4K.</div>
     </section>
 
     <section id="services">
         <div class="container">
-            <h2 class="section-title">Ce pot face pentru Dumnavoastra</h2>
-            <p class="section-subtitle">Servicii profesionale de post-producție video  </p>
+            <h2 class="section-title">Ce pot face pentru tine</h2>
+            <p class="section-subtitle">Servicii profesionale de post-producție video și soluții AI</p>
             <div class="services-grid" id="services-grid"></div>
         </div>
     </section>
 
-    <section id=" lasați mesaj pe gmail">
+    <section id="chat-public">
         <div class="container">
-            <h2 class="section-title"> Gmail </h2>
-            <p class="section-subtitle"> Comunicare pe gmail</p>
-            <div class="ai-chat-wrapper">
-                <div id="chatMessages">
-                    <div class="message bot">Salut!. Vă pot ajuta cu editare ,lasați mesaj pe gmail </div>
-                </div>
-                <div class="chat-input-area">
-                    <input type="text" id="userInput" placeholder="Scrie întrebarea ta pe gmail...">
-                    <button id="sendBtn">Trimite</button>
-                </div>
+            <h2 class="section-title">Mesajele Clienților</h2>
+            <p class="section-subtitle">Lăsați un mesaj aici. Toți vizitatorii pot vedea discuțiile.</p>
+            <div class="disqus-wrapper">
+                <div id="disqus_thread"></div>
             </div>
         </div>
     </section>
@@ -113,7 +92,7 @@ o<!DOCTYPE html>
     <section id="contact">
         <div class="container">
             <h2 class="section-title">Contact</h2>
-            <p class="section-subtitle">Hai să vorbim,gmail sau ⁹telefon</p>
+            <p class="section-subtitle">Hai să vorbim</p>
             <div class="contact-links">
                 <a href="https://FilmReBorn.github.io" class="contact-link"><i class="fas fa-globe"></i> FilmReBorn.github.io</a>
                 <a href="mailto:cptext7@gmail.com" class="contact-link"><i class="fas fa-envelope"></i> cptext7@gmail.com</a>
@@ -139,21 +118,21 @@ o<!DOCTYPE html>
             <div class="footer-links">
                 <a href="#home">Acasă</a>
                 <a href="#services">Servicii</a>
-                <a href="#gmail -lăsați mesaj"></a>
+                <a href="#chat-public">Mesaje</a>
                 <a href="#contact">Contact</a>
             </div>
-            <p>© 2027-2028 FilmReBorn</p>
+            <p>© 2026 FilmReBorn</p>
         </div>
     </footer>
 
     <script>
         const services = [
             { icon: 'sync-alt', title: 'Conversie Formate', desc: 'MP4, MOV, AVI, MKV, WebM' },
-            { icon: 'tools', title: ' Orice Video', desc: 'Prectele Dumnavoastre vor fi tratate cu maxim interes ' },
-            { icon: 'palette', title: 'Color Grading', desc: ' Asteptam proectele Dumnavoastra ' },
+            { icon: 'tools', title: 'Reparare Video', desc: 'Recuperare fișiere corupte' },
+            { icon: 'palette', title: 'Color Grading', desc: 'Corecție culoare profesională' },
             { icon: 'share-alt', title: 'Optimizare Social Media', desc: 'YouTube, Instagram, TikTok' },
-            { icon: 'robot', title: ' Assistant va contacteaza ,lasați mesaj  pe gmail si datele contact', desc: 'lasați mesaj  24/7' },
-            { icon: 'brain', title: 'Lasați mesaj zona gmail ', desc: 'Scripturi personalizate' }
+            { icon: 'robot', title: 'AI Assistant', desc: 'Asistent inteligent 24/7' },
+            { icon: 'brain', title: 'Automatizări AI', desc: 'Scripturi personalizate' }
         ];
 
         const grid = document.getElementById('services-grid');
@@ -167,30 +146,22 @@ o<!DOCTYPE html>
             `;
             grid.appendChild(card);
         });
-
-        document.getElementById('sendBtn').addEventListener('click', function() {
-            const input = document.getElementById('userInput');
-            const msg = input.value.trim();
-            if (!msg) return;
-
-            const chat = document.getElementById('chatMessages');
-            
-            const userMsg = document.createElement('div');
-            userMsg.className = 'message user';
-            userMsg.textContent = msg;
-            chat.appendChild(userMsg);
-            
-            input.value = '';
-            chat.scrollTop = chat.scrollHeight;
-
-            setTimeout(() => {
-                const botMsg = document.createElement('div');
-                botMsg.className = 'message bot';
-                botMsg.textContent = 'Trimete ți mesaj gmail daca este urgent,Vom anaalizaa si contacta in functie de mesaj. Acesta este  mesajul Dumnavoastra si va fi analizat:' + msg;
-                chat.appendChild(botMsg);
-                chat.scrollTop = chat.scrollHeight;
-            }, 1000);
-        });
     </script>
+
+    <!-- CODUL DISQUS (CHAT PUBLIC) - FUNCTIONEAZA AUTOMAT -->
+    <script>
+        var disqus_config = function () {
+            this.page.url = window.location.href;
+            this.page.identifier = 'filmreborn-site';
+        };
+        (function() {
+            var d = document, s = d.createElement('script');
+            s.src = 'https://cptext7.disqus.com/embed.js';
+            s.setAttribute('data-timestamp', +new Date());
+            (d.head || d.body).appendChild(s);
+        })();
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+
 </body>
 </html>
