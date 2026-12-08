@@ -6,11 +6,8 @@
     <title>FilmReBorn - Post-Producție Video & AI</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style> /* Forteaza textul din chat-ul Disqus sa fie alb si clar */
-#disqus_thread, #disqus_thread p, #disqus_thread span, #disqus_thread a, #disqus_thread div, #disqus_thread textarea {
-    color: #ffffff !important;
-}
-          * { margin: 0; padding: 0; box-sizing: border-box; }
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: white; line-height: 1.6; overflow-x: hidden; width: 100%; }
         .container { width: 100%; padding: 0 20px; margin: 0 auto; max-width: 1200px; }
         section { padding: 50px 0; width: 100%; }
@@ -38,6 +35,19 @@
         
         .disqus-wrapper { background: #12121a; border: 1px solid #2a2a3a; border-radius: 24px; padding: 20px; width: 100%; }
 
+        /* Forteaza textul din chat-ul Disqus sa fie ALB */
+        #disqus_thread * {
+            color: #ffffff !important;
+        }
+        #disqus_thread textarea, #disqus_thread input {
+            background-color: #1a1a24 !important;
+            color: #ffffff !important;
+            border: 1px solid #2a2a3a !important;
+        }
+        #disqus_thread {
+            background-color: transparent !important;
+        }
+
         .contact-links { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
         .contact-link { display: flex; align-items: center; gap: 15px; background: #12121a; border: 1px solid #2a2a3a; padding: 16px 20px; border-radius: 16px; text-decoration: none; color: white; }
         .contact-link i { color: #00d4aa; font-size: 1.3rem; width: 30px; }
@@ -62,7 +72,7 @@
                 <span>COMUNITATE DESCHISĂ - LĂSAȚI UN MESAJ</span>
             </div>
             <a href="#contact" class="btn btn-primary">Contactează-mă</a>
-            <a href="#disqus_thread" class="btn btn-accent">Vezi Mesajele Clienților</a>
+            <a href="#chat-public" class="btn btn-accent">Vezi Mesajele Clienților</a>
             <a href="#services" class="btn btn-outline">Vezi serviciile</a>
         </div>
     </section>
@@ -151,7 +161,7 @@
         });
     </script>
 
-    <!-- CODUL DISQUS (CHAT PUBLIC) - FUNCTIONEAZA AUTOMAT -->
+    <!-- CODUL DISQUS (CHAT PUBLIC) -->
     <script>
         var disqus_config = function () {
             this.page.url = window.location.href;
